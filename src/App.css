@@ -1,0 +1,260 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.page > main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* Navbar */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 clamp(16px, 6vw, 50px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav__brand {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav__right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav__link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav__link:hover {
+  color: var(--primary);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.icon-btn:hover {
+  background: var(--border);
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(48px, 9vw, 96px) 16px 0;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.hero__title {
+  margin: 14px 0 0;
+  font-size: clamp(30px, 5.5vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero__accent {
+  display: block;
+  color: var(--primary);
+}
+
+.hero__sub {
+  max-width: 480px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Verify card */
+.verify {
+  width: min(100%, 452px);
+  margin-top: 34px;
+  padding: 18px 18px 14px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.tab:hover {
+  border-color: var(--primary);
+}
+
+.tab--active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.verify__hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 14px 0 6px;
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.verify__row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  font-size: 9px;
+}
+
+.field::placeholder {
+  color: var(--muted);
+}
+
+.field--area {
+  height: auto;
+  padding: 6px 8px;
+  resize: vertical;
+}
+
+.btn {
+  padding: 0 20px;
+  min-height: 22px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+/* Features */
+/* Posisi kolom diukur dari Figma: kolom mulai di ~4%, ~39%, ~72% lebar halaman.
+     (margin-top: auto). */
+.features {
+  display: grid;
+  grid-template-columns: 36.7fr 34.1fr 29.2fr;
+  margin-top: auto;
+  padding: clamp(56px, 10vw, 140px) 0 40px 4%;
+}
+
+.feature {
+  min-width: 0;
+}
+
+.feature__icon {
+  display: inline-flex;
+}
+
+.feature__icon--ok {
+  color: var(--ok);
+}
+.feature__icon--warn {
+  color: var(--warn);
+}
+.feature__icon--info {
+  color: var(--info);
+}
+
+.feature__title {
+  margin: 10px 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.feature__text {
+  max-width: 46ch;
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .features {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 56px 16px 32px;
+  }
+
+  .feature__text {
+    max-width: none;
+  }
+}
+
+/* Hide Scrollbar */
+html,
+body {
+  overflow: hidden;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+} 
