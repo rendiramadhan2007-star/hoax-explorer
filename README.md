@@ -1,16 +1,55 @@
-# React + Vite
+# Hoax Explorer — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Frontend untuk **Hoax Explorer**, aplikasi verifikasi berita/hoax berbasis AI.
+Pengguna dapat mengirim URL artikel, teks berita, atau screenshot untuk diperiksa.
 
-Currently, two official plugins are available:
+## Tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- [React 19](https://react.dev/) + [Vite 8](https://vite.dev/)
+- ESLint untuk linting
+- CSS vanilla dengan design token (tema terang/gelap)
 
-## React Compiler
+## Menjalankan
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev      # jalankan dev server
+npm run build    # build produksi ke dist/
+npm run preview  # pratinjau hasil build
+npm run lint     # cek kualitas kode
+```
 
-## Expanding the Oxlint configuration
+## Environment
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Salin `.env.example` menjadi `.env`, lalu sesuaikan base URL backend:
+
+```
+VITE_API_BASE_URL=http://localhost:3000/api
+```
+
+Nilai ini dipakai oleh `src/services/api.js`.
+
+## Struktur folder
+
+```
+src/
+├─ components/
+│  ├─ home/          Halaman Home (Hero, VerifyForm, Features)
+│  ├─ how/           Halaman How It Works
+│  ├─ layout/        Navbar
+│  └─ icons/         Kumpulan ikon SVG
+├─ data/             Konten halaman (teks, daftar fitur/langkah)
+├─ hooks/            Custom hooks (useTheme)
+├─ services/         Komunikasi ke backend (api.js)
+├─ styles/           Design token & base style
+├─ App.jsx / App.css
+└─ main.jsx / index.css
+```
+
+## Integrasi backend
+
+Form verifikasi memanggil `verifyContent()` di `src/services/api.js`:
+
+- Endpoint: `POST {VITE_API_BASE_URL}/verify`
+- Tipe `url` / `text` dikirim sebagai JSON: `{ "type": "url", "value": "..." }`
+- Tipe `image` dikirim sebagai `multipart/form-data` dengan field `type` dan `file`
