@@ -1,0 +1,91 @@
+/* Verify card */
+.verify {
+  width: min(100%, 452px);
+  margin-top: 34px;
+  padding: 18px 18px 14px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.tab:hover {
+  border-color: var(--primary);
+}
+
+.tab--active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-text);
+}
+
+.verify__hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 14px 0 6px;
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.verify__row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  font-size: 9px;
+}
+
+.field::placeholder {
+  color: var(--muted);
+}
+
+.field--area {
+  height: auto;
+  padding: 6px 8px;
+  resize: vertical;
+}
+
+.btn {
+  padding: 0 20px;
+  min-height: 22px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--primary);
+  color: var(--primary-text);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
