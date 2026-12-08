@@ -3,7 +3,7 @@ import { InfoIcon } from '../../icons'
 import { TABS } from '../../../data/homeContent'
 import './VerifyForm.css'
 
-export default function VerifyForm({ onAnalyze }) {
+export default function VerifyForm({ onVerify }) {
   const [tab, setTab] = useState('url')
   const [url, setUrl] = useState('')
   const [text, setText] = useState('')
@@ -15,7 +15,7 @@ export default function VerifyForm({ onAnalyze }) {
     e.preventDefault()
 
     const value = tab === 'url' ? url : tab === 'text' ? text : file
-    onAnalyze?.({ type: tab, value })
+    onVerify?.({ type: tab, value })
   }
 
   return (

@@ -1,6 +1,7 @@
-// Lapisan komunikasi ke backend.
-// Base URL diatur lewat file .env -> VITE_API_BASE_URL
+import { MOCK_RESULTS } from '../data/mockResults'
+
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'
+const USE_MOCK = import.meta.env.VITE_USE_MOCK !== 'false'
 
 async function parseResponse(res) {
   if (!res.ok) {
@@ -8,7 +9,7 @@ async function parseResponse(res) {
     try {
       detail = await res.text()
     } catch {
-      // biarkan kosong, pakai pesan default di bawah
+      // biarkan kosong
     }
     throw new Error(detail || `Permintaan gagal (${res.status})`)
   }
@@ -17,12 +18,21 @@ async function parseResponse(res) {
   return contentType.includes('application/json') ? res.json() : null
 }
 
-/**
- * Kirim konten untuk diverifikasi.
- * @param {{ type: 'url' | 'text' | 'image', value: string | File }} payload
- * @returns {Promise<unknown>} respons dari backend
- */
 export async function verifyContent({ type, value }) {
+  // Simulasi frontend sementara sebelum backend aktif
+  if (USE_MOCK) {
+    await new Promise((resolve) => setTimeout(resolve, 1800))
+
+    const text = typeof value === 'string' ? value.toLowerCase() : ''
+    if (text.includes('hoax') || text.includes('palsu')) {
+      return MOCK_RESULTS.notCredible
+    }
+    if (text.includes('ragu') || text.includes('belum')) {
+      return MOCK_RESULTS.questionable
+    }
+    return MOCK_RESULTS.credible
+  }
+
   const init =
     type === 'image'
       ? { method: 'POST', body: buildFormData(type, value) }

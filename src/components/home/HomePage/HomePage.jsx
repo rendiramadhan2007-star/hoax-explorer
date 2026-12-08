@@ -1,53 +1,57 @@
 import { useState } from 'react'
 import Hero from '../Hero'
 import Features from '../Features'
-import LoadingState from '../../common/LoadingState'
+import LoadingState from '../../common'
+import AnalysisResult from '../../result'
 import { verifyContent } from '../../../services/api'
 import './HomePage.css'
 
 export default function HomePage() {
-  const [isLoading, setIsLoading] = useState(false)
-  const [feedback, setFeedback] = useState(null)
+  const [status, setStatus] = useState('idle') // 'idle' | 'loading' | 'success' | 'error'
+  const [message, setMessage] = useState('')
+  const [resultData, setResultData] = useState(null)
 
-  async function handleAnalyze({ type, value }) {
-    setIsLoading(true)
-    setFeedback(null)
+  async function handleVerify({ type, value }) {
+    setStatus('loading')
+    setMessage('')
 
     try {
       const result = await verifyContent({ type, value })
-      setFeedback({
-        type: 'success',
-        text: result?.message ?? 'Content submitted for verification.',
-      })
-      // TODO: arahkan ke halaman hasil setelah dibuat
+      setResultData(result)
+      setStatus('success')
     } catch (error) {
-      setFeedback({
-        type: 'error',
-        text: error.message || 'Something went wrong. Please try again.',
-      })
-    } finally {
-      setIsLoading(false)
+      setStatus('error')
+      setMessage(error.message || 'Something went wrong. Please try again.')
     }
+  }
+
+  function handleReset() {
+    setStatus('idle')
+    setMessage('')
+    setResultData(null)
+  }
+
+  if (status === 'success' && resultData) {
+    return (
+      <main>
+        <AnalysisResult
+          data={resultData}
+          onAnalyzeNew={handleReset}
+          onViewReport={() => alert('Full Report frame belum dihubungkan.')}
+        />
+      </main>
+    )
   }
 
   return (
     <main>
-      {isLoading && (
-        <LoadingState
-          fullscreen
-          title="ANALYZING..."
-          subtitle="Checking your content against trusted sources."
-        />
-      )}
+      {status === 'loading' && <LoadingState fullscreen />}
 
-      <Hero onAnalyze={handleAnalyze} />
+      <Hero onVerify={handleVerify} />
 
-      {feedback && (
-        <p
-          className={`home-feedback home-feedback--${feedback.type}`}
-          role="status"
-        >
-          {feedback.text}
+      {status === 'error' && message && (
+        <p className="home-feedback home-feedback--error" role="status">
+          {message}
         </p>
       )}
 
