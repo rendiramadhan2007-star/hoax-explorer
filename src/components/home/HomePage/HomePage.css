@@ -1,0 +1,20 @@
+/* Feedback hasil verifikasi */
+.home-feedback {
+  width: min(100% - 32px, 452px);
+  margin: 12px auto 0;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.home-feedback--success {
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
+}
+
+.home-feedback--error {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+}
