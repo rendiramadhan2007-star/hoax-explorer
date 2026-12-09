@@ -32,18 +32,30 @@ Nilai ini dipakai oleh `src/services/api.js`.
 ## Struktur folder
 
 ```
-src/
-├─ components/
-│  ├─ home/          Halaman Home (Hero, VerifyForm, Features)
-│  ├─ how/           Halaman How It Works
-│  ├─ layout/        Navbar
-│  └─ icons/         Kumpulan ikon SVG
-├─ data/             Konten halaman (teks, daftar fitur/langkah)
-├─ hooks/            Custom hooks (useTheme)
-├─ services/         Komunikasi ke backend (api.js)
-├─ styles/           Design token & base style
-├─ App.jsx / App.css
-└─ main.jsx / index.css
+HOAXEXPLORER/
+├─ public/            Aset statis (favicon, dll)
+├─ src/               Kode sumber aplikasi
+│  ├─ components/
+│  │  ├─ home/        Halaman Home (Hero, VerifyForm, Features)
+│  │  ├─ how/         Halaman How It Works
+│  │  ├─ layout/      Navbar
+│  │  ├─ result/      Analysis result (hijau/kuning/merah)
+│  │  ├─ common/      Komponen umum (LoadingState)
+│  │  └─ icons/       Kumpulan ikon SVG
+│  ├─ data/           Konten halaman (teks, daftar fitur/langkah)
+│  ├─ hooks/          Custom hooks (useTheme)
+│  ├─ services/       Komunikasi ke backend (api.js)
+│  ├─ styles/         Design token & base style
+│  ├─ assets/         Gambar/aset yang di-import
+│  ├─ App.jsx / App.css
+│  ├─ main.jsx
+│  └─ index.css
+├─ .env.example       Contoh variabel environment
+├─ index.html         Entry HTML Vite
+├─ package.json       Dependency & script npm
+├─ vite.config.js     Konfigurasi Vite
+├─ eslint.config.js   Konfigurasi ESLint
+└─ README.md
 ```
 
 ## Integrasi backend

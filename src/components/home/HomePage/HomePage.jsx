@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import Hero from '../Hero'
 import Features from '../Features'
 import LoadingState from '../../common'
@@ -12,16 +12,23 @@ export default function HomePage() {
   const [resultData, setResultData] = useState(null)
 
   async function handleVerify({ type, value }) {
+    // cegah double-submit
+    if (status === 'loading') return
+
     setStatus('loading')
     setMessage('')
 
     try {
-      const result = await verifyContent({ type, value })
-      setResultData(result)
+      const data = await verifyContent(type, value)
+      setResultData(data && typeof data === 'object' ? data : { results: [], summary: {} })
       setStatus('success')
     } catch (error) {
+      const msg =
+        error instanceof Error && error.message
+          ? error.message
+          : 'Terjadi kesalahan. Silakan coba lagi.'
       setStatus('error')
-      setMessage(error.message || 'Something went wrong. Please try again.')
+      setMessage(msg)
     }
   }
 
@@ -34,23 +41,25 @@ export default function HomePage() {
   if (status === 'success' && resultData) {
     return (
       <main>
-        <AnalysisResult
-          data={resultData}
-          onAnalyzeNew={handleReset}
-          onViewReport={() => alert('Full Report frame belum dihubungkan.')}
-        />
+        <AnalysisResult data={resultData} onAnalyzeNew={handleReset} />
       </main>
     )
   }
 
   return (
     <main>
-      {status === 'loading' && <LoadingState fullscreen />}
+      {status === 'loading' && (
+        <LoadingState
+          fullscreen
+          title="MENGANALISIS..."
+          subtitle="AI sedang memeriksa klaim dan sumber. Proses ini bisa memakan waktu 7–20 detik saat cache MISS."
+        />
+      )}
 
-      <Hero onVerify={handleVerify} />
+      <Hero onVerify={handleVerify} loading={status === 'loading'} />
 
       {status === 'error' && message && (
-        <p className="home-feedback home-feedback--error" role="status">
+        <p className="home-feedback home-feedback--error" role="alert">
           {message}
         </p>
       )}

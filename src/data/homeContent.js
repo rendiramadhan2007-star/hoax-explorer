@@ -1,4 +1,4 @@
-import {
+﻿import {
   LinkIcon,
   TextIcon,
   ImageIcon,
@@ -22,9 +22,9 @@ export const TABS = [
   },
   {
     id: 'image',
-    label: 'Image',
+    label: 'Image/File',
     Icon: ImageIcon,
-    hint: 'Upload a screenshot of the news or message',
+    hint: 'Upload a screenshot/image or a .txt file (max 5 MB)',
   },
 ]
 

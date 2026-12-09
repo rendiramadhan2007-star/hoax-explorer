@@ -1,54 +1,89 @@
-import { MOCK_RESULTS } from '../data/mockResults'
+﻿const BASE_URL =
+  (import.meta.env.VITE_API_BASE_URL || 'https://be-team-production.up.railway.app/api').replace(/\/$/, '')
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api'
-const USE_MOCK = import.meta.env.VITE_USE_MOCK !== 'false'
-
-async function parseResponse(res) {
-  if (!res.ok) {
-    let detail = ''
-    try {
-      detail = await res.text()
-    } catch {
-      // biarkan kosong
-    }
-    throw new Error(detail || `Permintaan gagal (${res.status})`)
+async function parseError(response) {
+  let data = null
+  try {
+    data = await response.json()
+  } catch {
+    // ignore JSON parse errors and fallback below
   }
 
-  const contentType = res.headers.get('content-type') ?? ''
-  return contentType.includes('application/json') ? res.json() : null
+  const message =
+    (data && typeof data.message === 'string' && data.message.trim()) ||
+    `Permintaan gagal (${response.status})`
+  const error = new Error(message)
+  error.status = response.status
+  error.data = data
+  return error
 }
 
-export async function verifyContent({ type, value }) {
-  // Simulasi frontend sementara sebelum backend aktif
-  if (USE_MOCK) {
-    await new Promise((resolve) => setTimeout(resolve, 1800))
+/**
+ * Kirim konten untuk dianalisis oleh backend.
+ * @param {'text'|'url'|'image'|'file'|{type:string,value:any}} typeOrPayload
+ * @param {string|File} [payload]
+ * @returns {Promise<object>} data hasil analisis (response.data)
+ */
+export async function verifyContent(typeOrPayload, payload) {
+  const type =
+    typeof typeOrPayload === 'object' && typeOrPayload !== null && 'type' in typeOrPayload
+      ? typeOrPayload.type
+      : typeOrPayload
+  const value =
+    typeof typeOrPayload === 'object' && typeOrPayload !== null && 'value' in typeOrPayload
+      ? typeOrPayload.value
+      : payload
 
-    const text = typeof value === 'string' ? value.toLowerCase() : ''
-    if (text.includes('hoax') || text.includes('palsu')) {
-      return MOCK_RESULTS.notCredible
+  let url = `${BASE_URL}/analyze`
+  /** @type {RequestInit} */
+  let init
+
+  if (type === 'text') {
+    init = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: value }),
     }
-    if (text.includes('ragu') || text.includes('belum')) {
-      return MOCK_RESULTS.questionable
+  } else if (type === 'url') {
+    url = `${BASE_URL}/analyze/url`
+    init = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: value }),
     }
-    return MOCK_RESULTS.credible
+  } else if (type === 'image' || type === 'file') {
+    const form = new FormData()
+    form.append('file', value)
+    init = {
+      method: 'POST',
+      body: form, // jangan set Content-Type manual untuk multipart
+    }
+  } else {
+    throw new Error(`Tipe input tidak didukung: ${String(type)}`)
   }
 
-  const init =
-    type === 'image'
-      ? { method: 'POST', body: buildFormData(type, value) }
-      : {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ type, value }),
-        }
+  let response
+  try {
+    response = await fetch(url, init)
+  } catch (err) {
+    const message =
+      err instanceof Error && err.message
+        ? err.message
+        : 'Gagal terhubung ke server'
+    throw new Error(
+      `Tidak dapat terhubung ke server analisis. Pastikan backend aktif. (${message})`,
+      { cause: err },
+    )
+  }
 
-  const res = await fetch(`${BASE_URL}/verify`, init)
-  return parseResponse(res)
-}
+  if (!response.ok) {
+    throw await parseError(response)
+  }
 
-function buildFormData(type, file) {
-  const form = new FormData()
-  form.append('type', type)
-  form.append('file', file)
-  return form
+  const json = await response.json().catch(() => null)
+  // Backend mengembalikan { success, message, data }
+  if (json && typeof json === 'object' && 'data' in json) {
+    return json.data
+  }
+  return json
 }

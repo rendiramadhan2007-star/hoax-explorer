@@ -1,8 +1,8 @@
-import { ShieldIcon } from '../../icons'
+﻿import { ShieldIcon } from '../../icons'
 import VerifyForm from '../VerifyForm'
 import './Hero.css'
 
-export default function Hero({ onVerify }) {
+export default function Hero({ onVerify, loading = false }) {
   return (
     <section className="hero">
       <span className="badge">
@@ -19,7 +19,7 @@ export default function Hero({ onVerify }) {
         Explore the truth behind the headlines with AI-powered news verification.
       </p>
 
-      <VerifyForm onVerify={onVerify} />
+      <VerifyForm onVerify={onVerify} loading={loading} />
     </section>
   )
 }
