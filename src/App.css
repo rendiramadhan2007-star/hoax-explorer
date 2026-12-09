@@ -1,9 +1,60 @@
 /* Layout pembungkus aplikasi */
 .page {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: var(--bg);
+  background:
+    radial-gradient(
+      120% 90% at 50% 0%,
+      transparent 52%,
+      var(--bg-vignette) 100%
+    ),
+    radial-gradient(
+      60rem 32rem at 50% -12rem,
+      var(--bg-spot),
+      transparent 68%
+    ),
+    radial-gradient(
+      48rem 30rem at 98% 10%,
+      var(--bg-spot-2),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+}
+
+.page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 60% at 50% 0%,
+    #000 0%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 60% at 50% 0%,
+    #000 0%,
+    transparent 72%
+  );
+}
+
+.page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: var(--noise-opacity);
+  mix-blend-mode: soft-light;
 }
 
 .page > main {
@@ -18,5 +69,5 @@
 }
 
 .page--how > main {
-  min-height: calc(100vh - 52px);
+  min-height: calc(100vh - 60px);
 }

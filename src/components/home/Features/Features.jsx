@@ -7,7 +7,7 @@ export default function Features() {
       {FEATURES.map(({ Icon: FeatureIcon, tone, title, text }) => (
         <article className="feature" key={title}>
           <span className={`feature__icon feature__icon--${tone}`}>
-            <FeatureIcon size={16} />
+            <FeatureIcon size={22} />
           </span>
 
           <h3 className="feature__title">{title}</h3>

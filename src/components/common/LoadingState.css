@@ -5,7 +5,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: calc(100vh - 52px); /* menyesuaikan tinggi Navbar */
+  min-height: calc(100vh - 60px); /* menyesuaikan tinggi Navbar */
   padding: 2rem 1rem;
   background-color: var(--bg);
   text-align: center;
@@ -19,8 +19,8 @@
 }
 
 .loading-screen__spinner {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: conic-gradient(from 0deg, transparent 15%, var(--primary) 100%);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
@@ -30,8 +30,8 @@
 }
 
 .loading-screen__title {
-  margin: 0 0 6px;
-  font-size: 11px;
+  margin: 0 0 8px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -40,8 +40,10 @@
 
 .loading-screen__subtitle {
   margin: 0;
-  font-size: 11px;
+  max-width: 560px;
+  font-size: 13px;
   font-weight: 400;
+  line-height: 1.6;
   color: var(--muted);
 }
 

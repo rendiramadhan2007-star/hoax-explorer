@@ -15,13 +15,19 @@ export default function Navbar({ theme, onToggleTheme, onGoHome, onGoHow }) {
 
         <button
           type="button"
-          className="icon-btn"
+          className="icon-btn theme-toggle"
           onClick={onToggleTheme}
+          data-theme={theme}
           aria-label={
             theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'
           }
         >
-          {theme === 'light' ? <SunIcon size={18} /> : <MoonIcon size={18} />}
+          <span className="theme-toggle__icon theme-toggle__icon--sun">
+            <SunIcon size={20} />
+          </span>
+          <span className="theme-toggle__icon theme-toggle__icon--moon">
+            <MoonIcon size={20} />
+          </span>
         </button>
       </nav>
     </header>

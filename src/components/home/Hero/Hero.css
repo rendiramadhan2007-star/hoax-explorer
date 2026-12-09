@@ -1,30 +1,49 @@
 /* Hero */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .hero {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(48px, 9vw, 96px) 16px 0;
+  padding: clamp(20px, 5vh, 80px) 20px 0;
   text-align: center;
+  animation: hero-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation: none;
+  }
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
+  gap: 7px;
+  padding: 6px 14px;
   border: 1px solid var(--primary);
   border-radius: 999px;
   color: var(--primary);
-  font-size: 9px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .hero__title {
-  margin: 14px 0 0;
-  font-size: clamp(30px, 5.5vw, 44px);
+  margin: clamp(10px, 1.6vh, 18px) 0 0;
+  font-size: clamp(34px, min(5.5vw, 6vh), 64px);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 .hero__accent {
@@ -33,8 +52,20 @@
 }
 
 .hero__sub {
-  max-width: 480px;
-  margin: 12px 0 0;
-  font-size: 13px;
+  max-width: 640px;
+  margin: clamp(10px, 1.8vh, 16px) 0 0;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.6;
   color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  .badge {
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+
+  .hero__sub {
+    font-size: 14px;
+  }
 }

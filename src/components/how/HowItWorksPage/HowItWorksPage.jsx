@@ -5,7 +5,11 @@ export default function HowItWorksPage() {
   return (
     <main className="how-it-works">
       <section className="how-hero">
-        <h1 className="how-hero__title">HOW HOAX EXPLORER WORKS</h1>
+        <span className="how-hero__badge">How It Works</span>
+
+        <h1 className="how-hero__title">
+          How <span className="how-hero__accent">Hoax Explorer</span> Works
+        </h1>
 
         <p className="how-hero__subtitle">
           A simple, AI-powered process to help you identify misinformation and
@@ -16,12 +20,14 @@ export default function HowItWorksPage() {
       <section className="how-steps">
         {STEPS.map(({ number, Icon: StepIcon, title, description }) => (
           <article className="how-card" key={number}>
+            <span className="how-card__number" aria-hidden="true">
+              {number}
+            </span>
+
             <div className="how-card__top">
               <span className="how-card__icon">
-                <StepIcon size={24} />
+                <StepIcon size={26} />
               </span>
-
-              <span className="how-card__number">{number}</span>
             </div>
 
             <h2 className="how-card__title">{title}</h2>
@@ -32,8 +38,8 @@ export default function HowItWorksPage() {
 
       <footer className="how-footer">
         <p>
-          Think Before Your Believe.
-          <span> Verify Before You Share.</span>
+          Think Before You Believe.
+          <span>Verify Before You Share.</span>
         </p>
       </footer>
     </main>

@@ -40,14 +40,14 @@ export default function HomePage() {
 
   if (status === 'success' && resultData) {
     return (
-      <main>
+      <main className="home-page">
         <AnalysisResult data={resultData} onAnalyzeNew={handleReset} />
       </main>
     )
   }
 
   return (
-    <main>
+    <main className="home-page">
       {status === 'loading' && (
         <LoadingState
           fullscreen

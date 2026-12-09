@@ -6,7 +6,7 @@ export default function Hero({ onVerify, loading = false }) {
   return (
     <section className="hero">
       <span className="badge">
-        <ShieldIcon size={11} />
+        <ShieldIcon size={14} />
         AI-Powered Truth Verification
       </span>
 
